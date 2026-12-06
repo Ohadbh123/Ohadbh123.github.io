@@ -36,8 +36,6 @@ button{font:inherit;cursor:pointer}
 .nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;padding:10px max(5vw,16px);border-bottom:3px solid var(--vio)}
 .nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Dela Gothic One",sans-serif;text-decoration:none;font-size:18px}
-.logo i{width:30px;height:30px;background:#fff;border-radius:7px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
-.logo i b{width:5px;height:5px;border-radius:50%;background:var(--ink);place-self:center}
 .links{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
 .links a{text-decoration:none;font-weight:500;padding:6px 0}
 .links a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -74,7 +72,7 @@ button{font:inherit;cursor:pointer}
 .toast small{display:block;color:var(--gold);font-size:13px}
 </style>
 <nav class="nav"><div class="wrap">
-  <a class="logo" href="#top"><i><b></b><b style="grid-area:2/2"></b><b style="grid-area:3/3"></b></i>Ohad Ben Hamo</a>
+  <a class="logo" href="#top">Ohad Ben Hamo</a>
   <div class="links"><a href="#skills">Skills</a><a href="#now">Now playing</a><a href="#path">Quest log</a><a href="#games">Main quest</a><a href="#contact">Contact</a><a href="#cv">CV</a></div>
   <button class="trophy" id="trophyBtn" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v3h3v3a5 5 0 0 1-5 5h-.4A5 5 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A5 5 0 0 1 8.4 14H8a5 5 0 0 1-5-5V6h3zm0 5H5v1a3 3 0 0 0 1.4 2.5A7 7 0 0 1 6 9zm12 0v1a7 7 0 0 1-.4 2.5A3 3 0 0 0 19 9V8z"/></svg><span id="achCount">0/9</span></button>
 </div></nav>
@@ -395,10 +393,10 @@ const renderAch=()=>{$("#achCount").textContent=got.size+"/"+ACH.length;$("#draw
 let tt;
 let AC,soundOn=store.get("snd",true);
 const play=(notes,type)=>{if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume();const t0=AC.currentTime+.03;
-  for(const[f,dt,d]of notes){const o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(.09,t0+dt+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dt+d);o.connect(g);g.connect(AC.destination);o.start(t0+dt);o.stop(t0+dt+d+.05)}}catch(e){}};
+  for(const[f,dt,d]of notes){const o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(.045,t0+dt+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dt+d);o.connect(g);g.connect(AC.destination);o.start(t0+dt);o.stop(t0+dt+d+.05)}}catch(e){}};
 const chime=()=>{if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume();
   const t0=AC.currentTime+.03,out=AC.createGain(),dl=AC.createDelay(),fb=AC.createGain();
-  out.gain.value=.55;dl.delayTime.value=.09;fb.gain.value=.25;out.connect(AC.destination);out.connect(dl);dl.connect(fb);fb.connect(dl);fb.connect(AC.destination);
+  out.gain.value=.275;dl.delayTime.value=.09;fb.gain.value=.25;out.connect(AC.destination);out.connect(dl);dl.connect(fb);fb.connect(dl);fb.connect(AC.destination);
   const len=AC.sampleRate*.35,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
   const nz=AC.createBufferSource(),bp=AC.createBiquadFilter(),ng=AC.createGain();nz.buffer=buf;bp.type="bandpass";bp.Q.value=1.2;
   bp.frequency.setValueAtTime(500,t0);bp.frequency.exponentialRampToValueAtTime(5000,t0+.3);
@@ -467,7 +465,14 @@ const SK=[["Game design",["Gameplay and systems design","Core mechanics and leve
  ["Leadership",["Team leadership and mentoring","Cross-functional work","Agile, Scrum, GDDs","Hebrew (native), English (fluent)"]]];
 const SUIT=["\u2660\uFE0E","\u2666\uFE0E","\u2663\uFE0E","\u2665\uFE0E"];
 $("#deck").innerHTML=SK.map(([t,l],i)=>`<div class="sk" role="button" tabindex="0" aria-pressed="false" aria-label="${t} card"><div class="in"><div class="face bk" aria-hidden="true"><div class="big ${i%2?"r":""}">${SUIT[i]}<small>Tap to flip</small></div></div><div class="face fr"><span class="st a ${i%2?"r":""}" aria-hidden="true">${SUIT[i]}</span><span class="st z ${i%2?"r":""}" aria-hidden="true">${SUIT[i]}</span><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div>`).join("");
-const flip=c=>{const o=c.classList.toggle("open");c.setAttribute("aria-pressed",o);c.classList.remove("lift");void c.offsetWidth;c.classList.add("lift");
+const swipe=()=>{if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume();
+  const t0=AC.currentTime+.02,len=Math.floor(AC.sampleRate*.4),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const sweep=(at,f1,f2,dur,v)=>{const n=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain();n.buffer=buf;bp.type="bandpass";bp.Q.value=.9;
+    bp.frequency.setValueAtTime(f1,t0+at);bp.frequency.exponentialRampToValueAtTime(f2,t0+at+dur);
+    g.gain.setValueAtTime(0,t0+at);g.gain.linearRampToValueAtTime(v,t0+at+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t0+at+dur);
+    n.connect(bp);bp.connect(g);g.connect(AC.destination);n.start(t0+at);n.stop(t0+at+dur+.02)};
+  sweep(0,900,3800,.22,.066);sweep(.5,3000,1100,.2,.05)}catch(e){}};
+const flip=c=>{swipe();const o=c.classList.toggle("open");c.setAttribute("aria-pressed",o);c.classList.remove("lift");void c.offsetWidth;c.classList.add("lift");
   if(document.querySelectorAll(".sk.open").length==4)unlock("cards")};
 for(const c of document.querySelectorAll(".sk")){c.addEventListener("click",()=>flip(c));c.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();e.stopPropagation();flip(c)}})}
 
