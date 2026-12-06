@@ -486,7 +486,7 @@ $("#cvCopy").onclick=async e=>{try{await navigator.clipboard.writeText($("#cvShe
 const con=$("#contact");let seen=false;
 const io2=new IntersectionObserver(es=>{for(const e of es)seen=e.isIntersecting},{threshold:.5});io2.observe(con);
 const press=()=>{if(con.classList.contains("on"))return;con.classList.add("on");$("#p2").textContent="Player 2 has entered the game. Let's talk.";unlock("cont")};
-con.addEventListener("pointerdown",press);
+con.addEventListener("click",press);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ans]");if(!b)return;const f=b.nextElementSibling;f.hidden=!f.hidden;b.setAttribute("aria-expanded",!f.hidden);if(!f.hidden)f.querySelector("input").focus()});
 document.addEventListener("submit",e=>{const f=e.target.closest(".cheat");if(!f)return;e.preventDefault();const inp=f.querySelector("input"),m=f.querySelector(".cmsg");
   if(inp.value.trim().toLowerCase()=="iddqd"){m.textContent="Degreelessness mode on.";unlock("konami")}else{m.textContent="Not quite. Try again.";f.classList.remove("bad");void f.offsetWidth;f.classList.add("bad");inp.select()}});
