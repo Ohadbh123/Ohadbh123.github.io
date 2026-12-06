@@ -471,7 +471,7 @@ const swipe=()=>{if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.w
     bp.frequency.setValueAtTime(f1,t0+at);bp.frequency.exponentialRampToValueAtTime(f2,t0+at+dur);
     g.gain.setValueAtTime(0,t0+at);g.gain.linearRampToValueAtTime(v,t0+at+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t0+at+dur);
     n.connect(bp);bp.connect(g);g.connect(AC.destination);n.start(t0+at);n.stop(t0+at+dur+.02)};
-  sweep(0,900,3800,.22,.066);sweep(.5,3000,1100,.2,.05)}catch(e){}};
+  sweep(0,900,3800,.22,.066)}catch(e){}};
 const flip=c=>{swipe();const o=c.classList.toggle("open");c.setAttribute("aria-pressed",o);c.classList.remove("lift");void c.offsetWidth;c.classList.add("lift");
   if(document.querySelectorAll(".sk.open").length==4)unlock("cards")};
 for(const c of document.querySelectorAll(".sk")){c.addEventListener("click",()=>flip(c));c.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();e.stopPropagation();flip(c)}})}
