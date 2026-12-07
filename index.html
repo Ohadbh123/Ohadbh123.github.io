@@ -511,7 +511,8 @@ const slot=(src,art,alt)=>`<div class="slot"><svg viewBox="0 0 200 120" preserve
 $("#itch").innerHTML=GAMES.map(([t,d,a,f])=>`<a class="gc" data-itch href="https://ohadbh123.itch.io/">${slot("img/itch-"+f+".jpg",ART[a],t)}<div><h3>${t}</h3><p>${d}</p></div></a>`).join("");
 const ssuArt=$(".art svg").innerHTML;
 $("#shelf").innerHTML=`<a class="cart c1" id="shelfSteam" href="https://store.steampowered.com/app/4077330/Six_Sides_Under"><div class="slot"><svg viewBox="0 0 560 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ssuArt}</svg><img src="img/six-sides-under.jpg" alt="Six Sides Under"></div><span class="lbl">Six Sides Under · Steam</span></a>`+
- [GAMES[0],GAMES[1]].map((g,i)=>`<a class="cart c${i+2}" data-itch href="https://ohadbh123.itch.io/">${slot("img/itch-"+g[3]+".jpg",ART[g[2]],g[0])}<span class="lbl">${g[0]} · itch.io</span></a>`).join("");
+ `<a class="cart c2" data-itch href="https://ohadbh123.itch.io/">${slot("img/itch-"+GAMES[0][3]+".jpg",ART[GAMES[0][2]],GAMES[0][0])}<span class="lbl">${GAMES[0][0]} · itch.io</span></a>`+
+ `<a class="cart c3" href="https://www.artstation.com/ohadbenhamo"><div class="slot"><img src="img/art-dance-hero.jpg" alt="Dance floor, 3D character render"></div><span class="lbl">3D art · ArtStation</span></a>`;
 $("#shelfSteam").addEventListener("click",()=>unlock("steam"));
 for(const a of document.querySelectorAll("[data-itch]"))a.addEventListener("click",()=>unlock("itch"));
 /* ---------- career track ---------- */
