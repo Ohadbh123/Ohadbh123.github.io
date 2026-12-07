@@ -564,6 +564,13 @@ const route=()=>{const h=location.hash.slice(1);const cv=h=="cv";document.body.c
   if(cv)window.scrollTo(0,0);else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}};
 window.addEventListener("hashchange",route);route();
 
+/* ---------- CV download: plain link on the web, the viewer's save prompt inside claude.ai ---------- */
+let dlNs=null;
+if(window.claude&&typeof window.claude.use=="function")window.claude.use("downloads").then(n=>{dlNs=n}).catch(()=>{});
+$("#cvDl").addEventListener("click",async e=>{if(!dlNs)return;e.preventDefault();const b=e.currentTarget,t=b.textContent;
+  try{const r=await fetch(b.getAttribute("href"));const blob=await r.blob();await dlNs.save({filename:"Ohad_Ben_Hamo_CV.pdf",data:blob})}
+  catch(err){const c=err&&err.code;if(c&&c!="declined"&&c!="rate_limited"){b.textContent="Download unavailable here";setTimeout(()=>b.textContent=t,2500)}}});
+
 /* ---------- press any button ---------- */
 const con=$("#contact");let seen=false;
 const io2=new IntersectionObserver(es=>{for(const e of es)seen=e.isIntersecting},{threshold:.5});io2.observe(con);
