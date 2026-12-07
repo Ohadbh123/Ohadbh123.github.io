@@ -73,7 +73,7 @@ button{font:inherit;cursor:pointer}
 </style>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#top">Ohad Ben Hamo</a>
-  <div class="links"><a href="#skills">Skills</a><a href="#now">Now playing</a><a href="#path">Quest log</a><a href="#games">Main quest</a><a href="#contact">Contact</a><a href="#cv">CV</a></div>
+  <div class="links"><a href="#skills">Skills</a><a href="#now">Now playing</a><a href="#ai">AI</a><a href="#path">Quest log</a><a href="#games">Main quest</a><a href="#art">Art</a><a href="#contact">Contact</a><a href="#cv">CV</a></div>
   <button class="trophy" id="trophyBtn" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v3h3v3a5 5 0 0 1-5 5h-.4A5 5 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A5 5 0 0 1 8.4 14H8a5 5 0 0 1-5-5V6h3zm0 5H5v1a3 3 0 0 0 1.4 2.5A7 7 0 0 1 6 9zm12 0v1a7 7 0 0 1-.4 2.5A3 3 0 0 0 19 9V8z"/></svg><span id="achCount">0/9</span></button>
 </div></nav>
 <div class="drawer" id="drawer" role="dialog" aria-label="Achievements"><h3>Achievements</h3><div id="achList"></div><div class="achrow"><button class="achreset" id="sndBtn">Sound: on</button><button class="achreset" id="achReset">Reset achievements</button></div></div>
@@ -115,7 +115,7 @@ button{font:inherit;cursor:pointer}
   <div>
     <div class="p1"><img src="img/ohad.jpg" alt="Ohad Ben Hamo"><span>Player 1</span></div>
     <h1>Ohad Ben Hamo</h1>
-    <p class="role">Game designer and Unity developer. I design systems, mechanics and progression loops, then build them myself.</p>
+    <p class="role">Game designer and Unity developer. I design systems, mechanics and progression loops, then build them myself, with AI coding agents in the loop every day.</p>
     <ul class="facts"><li><b>8+</b>years in mobile games</li><li><b>1M+</b>daily players on live titles</li></ul>
     <div class="cta"><a class="btn pink" href="#contact">Get in touch</a><a class="btn" href="#cv">Read my CV</a></div>
   </div>
@@ -175,6 +175,32 @@ button{font:inherit;cursor:pointer}
     <h2>Game Designer at LumiSoul</h2>
     <p><b>June 2026 to now.</b> LumiSoul is a mobile game company. I'm designing an idle farming game and building most of it myself: the core loop, the economy, progression, UI flows and game feel. It isn't released yet.</p>
   </div>
+</div></section>
+
+<style>
+.aisec{background:#1a1220;color:#fff}
+.aisec .kicker{color:var(--vio)}
+.aisec .lead{max-width:44em;margin:10px 0 0;color:#e4dcf3}
+.pups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;list-style:none;padding:0}
+.pup{border:3px solid var(--vio);border-radius:16px;padding:16px 16px 18px;background:#241a30;box-shadow:5px 5px 0 var(--vio)}
+.pup .ic{width:46px;height:46px;border-radius:12px;background:var(--vio);color:#1a1220;display:grid;place-items:center;border:2px solid #fff;margin-bottom:12px}
+.pup .ic svg{width:24px;height:24px}
+.pup h3{font-size:20px;margin-bottom:6px}
+.pup p{margin:0;font-size:15px;color:#e4dcf3}
+.pup .lv{display:inline-block;margin-top:10px;font:700 12px/1.5 Rubik;color:#1a1220;background:var(--vio);border-radius:99px;padding:1px 10px}
+@media(max-width:980px){.pups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pups{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band aisec" id="ai"><div class="wrap">
+  <p class="kicker">How I work: AI in the loop</p>
+  <h2>Power-ups equipped</h2>
+  <p class="lead">I work with AI coding agents every day. They don't replace craft or taste. They cut the time between "what if" and "try it", so I can test more ideas and keep the best one.</p>
+  <ul class="pups">
+    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Prototype at speed</h3><p>AI agents write and refactor Unity and C# gameplay code with me, so I can try several takes on a mechanic in the time one used to take.</p><span class="lv">Daily</span></li>
+    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18v12H3zm2 2v8h14V6zm3 12h8v2H8z"/></svg></div><h3>This site is the proof</h3><p>I built this portfolio, games, sounds and achievements with Claude Code. I directed the design and game feel, and the agent wrote and tested the code.</p><span class="lv">Shipped</span></li>
+    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 4 4 0 0 1 0-8 4 4 0 0 0 0-8zm-5 9a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm3-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></div><h3>Tech art, faster</h3><p>Shaders, VFX and editor tools: I use AI to debug, explain and extend them, then judge the result on screen with an artist's eye.</p><span class="lv">Tech art</span></li>
+    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm11 0h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></div><h3>Workflows, not one-offs</h3><p>When a task repeats, I turn it into a workflow: clear specs, prompts and scripts an agent can run again, from feature specs to content pipelines.</p><span class="lv">Pipelines</span></li>
+  </ul>
 </div></section>
 
 <style>
@@ -256,6 +282,46 @@ button{font:inherit;cursor:pointer}
 </div></section>
 
 <style>
+.artsec{background:var(--panel);border-block:3px solid var(--ink)}
+.artsec .lead{max-width:44em;margin:10px 0 0}
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pc{position:relative;display:block;width:100%;padding:0;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#1a1220;color:#fff;text-align:left;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s;aspect-ratio:1}
+.pc.hero2{grid-column:span 2;grid-row:span 2}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover,.pc:focus-visible{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--vio)}
+.pc:hover img{transform:scale(1.04)}
+.pc[data-art="2"] img{object-position:50% 15%}
+.pc .nm{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1a1220;border:2px solid var(--vio);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px}
+.pc .nm small{font-weight:500;color:var(--vio);font-size:12px;white-space:nowrap}
+.pc .sel{position:absolute;right:10px;top:10px;background:var(--vio);color:#1a1220;border:2px solid #1a1220;border-radius:99px;padding:2px 10px;font:700 12px/1.5 Rubik;opacity:0;transform:translateY(-4px);transition:.15s}
+.pc:hover .sel,.pc:focus-visible .sel{opacity:1;transform:none}
+.artrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.lb{border:3px solid var(--vio);border-radius:18px;padding:0;background:#1a1220;color:#fff;width:min(1100px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:10px 10px 0 var(--vio)}
+.lb::backdrop{background:rgba(26,18,32,.82)}
+.lb .stage{position:relative;background:#0f0a14;display:grid;place-items:center}
+.lb .stage img{display:block;max-width:100%;max-height:calc(100dvh - 210px);object-fit:contain}
+.lb .info{padding:14px 18px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.lb h3{font-size:24px}
+.lb p{margin:4px 0 0;color:#d9cfee;font-size:15px;max-width:44em}
+.views{display:flex;gap:6px;flex-wrap:wrap}
+.views button{background:none;color:#fff;border:2px solid var(--vio);border-radius:99px;padding:4px 14px;font-weight:600;min-height:38px}
+.views button[aria-pressed=true]{background:var(--vio);color:#1a1220}
+.lbx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:10px;border:2px solid #1a1220;background:var(--vio);color:#1a1220;font:700 22px/1 Rubik;z-index:2}
+.lbn{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:99px;border:2px solid #1a1220;background:rgba(196,178,255,.9);color:#1a1220;font:700 22px/1 Rubik}
+.lbn.prev{left:10px}.lbn.next{right:10px}
+@media(max-width:760px){.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pc.wide{grid-column:span 2}.pc .nm{font-size:13px;padding:5px 9px}.pc .nm small{display:none}}
+</style>
+<section class="band artsec" id="art"><div class="wrap">
+  <p class="kicker">Before the code: 3D art</p>
+  <h2>Character select</h2>
+  <p class="lead">I started out in 3D: sculpting, shading, lighting and rendering, sharpened by the CG program at Think Tank Training Centre. It's why I care how things look and feel on screen, and why I can work with artists in their language. Pick a piece to take a closer look.</p>
+  <div class="roster" id="roster"></div>
+  <div class="artrow"><a class="btn" href="https://www.artstation.com/ohadbenhamo">More on ArtStation</a></div>
+</div></section>
+<dialog class="lb" id="lb" aria-labelledby="lbT"><div class="stage"><img id="lbImg" alt=""><button class="lbn prev" id="lbP" aria-label="Previous piece">‹</button><button class="lbn next" id="lbN" aria-label="Next piece">›</button><button class="lbx" id="lbX" aria-label="Close">×</button></div>
+  <div class="info"><div><h3 id="lbT"></h3><p id="lbD"></p></div><div class="views" id="lbV"></div></div></dialog>
+
+<style>
 .contact{background:#1a1220;color:#fff;text-align:center}
 .contact h2{font-size:clamp(30px,5.4vw,58px);color:var(--gold);animation:blink 1.1s steps(1) infinite}
 .contact.on h2{animation:none;color:#fff}
@@ -284,9 +350,9 @@ footer{background:#1a1220;color:#c9b3bb;text-align:center;padding:18px 16px 28px
 <section class="band contact" id="contact"><div class="wrap">
   <h2>Press any button to continue:</h2>
   <p class="p2" id="p2" aria-live="polite"></p>
-  <p>I'm open to game design and game development roles.</p>
+  <p>I'm open to game design, game development and creative technologist roles.</p>
   <div class="mail"><code>Ohadbh123@gmail.com</code><button class="btn sm" id="copy">Copy</button></div>
-  <div class="row"><a class="btn pink" href="mailto:Ohadbh123@gmail.com">Send an email</a><a class="btn" href="https://www.linkedin.com/in/ohadbenhamo">LinkedIn</a><a class="btn" href="https://ohadbh123.itch.io/">itch.io</a></div>
+  <div class="row"><a class="btn pink" href="mailto:Ohadbh123@gmail.com">Send an email</a><a class="btn" href="https://www.linkedin.com/in/ohadbenhamo">LinkedIn</a><a class="btn" href="https://ohadbh123.itch.io/">itch.io</a><a class="btn" href="https://www.artstation.com/ohadbenhamo">ArtStation</a></div>
 </div></section>
 </main>
 <style>
@@ -316,11 +382,11 @@ footer{background:#1a1220;color:#c9b3bb;text-align:center;padding:18px 16px 28px
   <div class="cvbar"><a class="btn" href="#top">Back to the portfolio</a><button class="btn pink" id="cvCopy">Copy CV text</button></div>
   <div class="sheet" id="cvSheet">
     <h1>Ohad Ben Hamo</h1>
-    <p class="sub">Game Designer | Game Developer</p>
-    <p class="ct">Ohadbh123@gmail.com · linkedin.com/in/ohadbenhamo · ohadbh123.itch.io</p>
+    <p class="sub">Creative Technologist | Games · Unity · AI</p>
+    <p class="ct">Ohadbh123@gmail.com · linkedin.com/in/ohadbenhamo · ohadbh123.itch.io · artstation.com/ohadbenhamo</p>
 
     <h2>Summary</h2>
-    <p>Game Designer and Unity Developer with 8+ years in mobile game development, specializing in gameplay systems, feature design, and technical implementation. Proven track record in leading cross-functional teams, building engaging player experiences, and optimizing game mechanics through data-driven iteration. Passionate about creating fun, polished gameplay while maintaining clean technical architecture and efficient development pipelines.</p>
+    <p>Creative technologist with 8+ years in mobile games, combining game design, Unity/C# development and a 3D and technical art background. I make things people play: live features for titles with millions of daily active users, a solo-built Steam game, game-jam entries and this interactive portfolio. I work with AI coding agents every day to prototype several takes on a mechanic quickly and keep the one that plays best.</p>
 
     <h2>Key achievements</h2>
     <ul>
@@ -328,6 +394,7 @@ footer{background:#1a1220;color:#c9b3bb;text-align:center;padding:18px 16px 28px
       <li>Led feature teams through development cycles from concept to launch, balancing creative vision with technical feasibility</li>
       <li>Built Unity editor tools and gameplay automation systems that improved team efficiency and iteration speed</li>
       <li>Established technical pipelines between design, art, and engineering, enabling rapid prototyping and content creation</li>
+      <li>Prototype with AI coding agents daily; built this portfolio site end to end with Claude Code</li>
     </ul>
 
     <h2>Professional experience</h2>
@@ -335,7 +402,8 @@ footer{background:#1a1220;color:#c9b3bb;text-align:center;padding:18px 16px 28px
       <li>Lead game design for an unreleased idle farming mobile game, developing most of the project solo in Unity</li>
       <li>Design the core loop, economy and progression systems, balancing long-term engagement with monetization</li>
       <li>Write feature specifications and iterate on gameplay through rapid in-engine prototyping</li>
-      <li>Own the player experience end to end, from systems and balancing to UI flows and game feel</li></ul></div>
+      <li>Own the player experience end to end, from systems and balancing to UI flows and game feel</li>
+      <li>Use AI coding agents daily to prototype mechanics and test several versions in-engine quickly</li></ul></div>
     <div class="job"><div class="hd"><h3>Team Lead · <span class="org">Sciplay</span></h3><span class="when">Aug 2024 – Jun 2026</span></div><ul>
       <li>Led gameplay feature design and technical implementation for live mobile games</li>
       <li>Designed game systems, mechanics, and progression loops that balanced player engagement with monetization</li>
@@ -366,7 +434,7 @@ footer{background:#1a1220;color:#c9b3bb;text-align:center;padding:18px 16px 28px
     <h2>Skills</h2>
     <div class="cvskills">
       <div><h3>Game design</h3><p>Gameplay and systems design · Core mechanics and level design · Game balance · Monetization and live ops</p></div>
-      <div><h3>Technical</h3><p>Unity 3D · Gameplay programming · Editor tools · Performance optimization · Pipeline development · C#, Python, .NET</p></div>
+      <div><h3>Engineering and AI</h3><p>Unity 3D · AI coding agents (Claude Code) · AI-assisted workflows · HTML, CSS, JavaScript · Gameplay programming · Editor tools · Performance optimization · Pipeline development · C#, Python, .NET</p></div>
       <div><h3>Platforms and tools</h3><p>iOS, Android, WebGL · PC, VR/AR · Git, Jira, Confluence · Maya, ZBrush · Photoshop, After Effects</p></div>
       <div><h3>Leadership</h3><p>Team leadership and mentorship · Cross-functional collaboration · Agile / Scrum, GDDs</p></div>
       <div><h3>Languages</h3><p>Hebrew (native) · English (fluent)</p></div>
@@ -387,7 +455,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 
 /* ---------- achievements ---------- */
 const ACH=[["path","Lore reader","Read the quest log"],["cvread","Background check","Open the CV page"],["cards","Show Your Hand","Turn over all four cards"],["steam","Wishlister","Open Six Sides Under on Steam"],
- ["itch","Playtester","Open one of the itch.io games"],["cont","Player 2","Press a button to continue"],["konami","God mode","Type the classic Doom cheat"]];
+ ["itch","Playtester","Open one of the itch.io games"],["art","Art critic","Take a closer look at a piece of 3D art"],["cont","Player 2","Press a button to continue"],["konami","God mode","Type the classic Doom cheat"]];
 let got=new Set(store.get("ach4",[]).filter(k=>ACH.some(a=>a[0]==k)));
 const renderAch=()=>{$("#achCount").textContent=got.size+"/"+ACH.length;$("#drawer h3").textContent=got.size==ACH.length?"All achievements unlocked":"Achievements";$("#achList").innerHTML=ACH.map(([k,t,d])=>{const h=k=="konami"&&!got.has(k);return `<div class="ach ${got.has(k)?"got":""}"><div class="ic">${got.has(k)?"★":"?"}</div><div><b>${h?"Hidden achievement":t}</b>${h?"How did you become invincible in 1993?":d}${h?`<br><button class="ans" type="button" data-ans aria-expanded="false">Answer</button><form class="cheat" hidden><label class="cl">Enter the code <input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12"></label><button class="btn sm" type="submit">Enter</button><span class="cmsg" aria-live="polite"></span></form>`:""}</div></div>`}).join("")};
 let tt;
@@ -460,7 +528,7 @@ $("#track").innerHTML=PATH.map(([y,r,c,d,p])=>`<li class="sp"><div class="tile">
 
 /* ---------- skills deck ---------- */
 const SK=[["Game design",["Gameplay and systems design","Core mechanics and level design","Game balance","Monetization and live ops"]],
- ["Technical",["Unity 3D","Gameplay programming in C#","Python and .NET","Editor tools and pipelines","Performance optimization"]],
+ ["Technical",["Unity 3D","Gameplay programming in C#","AI coding agents (Claude Code)","Python and .NET","Editor tools and pipelines","Performance optimization"]],
  ["Platforms and tools",["iOS, Android, WebGL, PC","VR and AR","Git, Jira, Confluence","Maya, ZBrush","Photoshop, After Effects"]],
  ["Leadership",["Team leadership and mentoring","Cross-functional work","Agile, Scrum, GDDs","Hebrew (native), English (fluent)"]]];
 const SUIT=["\u2660\uFE0E","\u2666\uFE0E","\u2663\uFE0E","\u2665\uFE0E"];
@@ -475,6 +543,23 @@ const swipe=()=>{if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.w
 const flip=c=>{swipe();const o=c.classList.toggle("open");c.setAttribute("aria-pressed",o);c.classList.remove("lift");void c.offsetWidth;c.classList.add("lift");
   if(document.querySelectorAll(".sk.open").length==4)unlock("cards")};
 for(const c of document.querySelectorAll(".sk")){c.addEventListener("click",()=>flip(c));c.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();e.stopPropagation();flip(c)}})}
+
+/* ---------- 3D art gallery ---------- */
+const ARTS=[["Dance floor","Stylized character duo: sculpting, hair, skin shading with subsurface scattering, lighting and depth of field.",[["Final render","dance"],["Render passes","dance-passes"]],"hero2"],
+ ["Hungry dino","A cartoon character built for appeal: simple shapes, a readable silhouette and bright, toy-like materials.",[["Front","dino"],["Back","dino-back"]],"wide"],
+ ["Scythe bearer","A full game-style character sculpt: costume, wraps, weapon and silhouette design.",[["Sculpt","scythe"]]],
+ ["Call of the deep","A prop with a twist: an old rotary phone taken over by tentacles.",[["Render","phone"]]],
+ ["Dwarf bust","Stylized bust: braided beard, flowing hair and facial wrinkles, shown in two lighting setups.",[["Sculpt","dwarf"]]],
+ ["Ghoul","Creature sculpt focused on anatomy: ribs, tendons and a gaunt, stretched silhouette.",[["Sculpt","creature"]]]];
+$("#roster").innerHTML=ARTS.map(([t,d,v,c],i)=>`<button class="pc ${c||""}" data-art="${i}" aria-label="Open ${t}"><img src="img/art-${v[0][1]}${c=="hero2"?"":"-t"}.jpg" alt="${t}" loading="lazy"><span class="sel">Select</span><span class="nm">${t}${v.length>1?`<small>${v.length} views</small>`:""}</span></button>`).join("");
+const lb=$("#lb");let ai=0;
+const showArt=(i,vi=0)=>{ai=(i+ARTS.length)%ARTS.length;const[t,d,v]=ARTS[ai];$("#lbImg").src=`img/art-${v[vi][1]}.jpg`;$("#lbImg").alt=t+", "+v[vi][0];$("#lbT").textContent=t;$("#lbD").textContent=d;
+  $("#lbV").innerHTML=v.length>1?v.map((x,j)=>`<button aria-pressed="${j==vi}" data-v="${j}">${x[0]}</button>`).join(""):""};
+$("#lbV").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){swipe();showArt(ai,+b.dataset.v)}});
+$("#roster").addEventListener("click",e=>{const b=e.target.closest("[data-art]");if(!b)return;showArt(+b.dataset.art);if(lb.showModal)lb.showModal();else lb.setAttribute("open","");unlock("art")});
+$("#lbX").onclick=()=>lb.close();$("#lbP").onclick=()=>showArt(ai-1);$("#lbN").onclick=()=>showArt(ai+1);
+lb.addEventListener("click",e=>{if(e.target==lb)lb.close()});
+document.addEventListener("keydown",e=>{if(!lb.open)return;if(e.key=="ArrowLeft")showArt(ai-1);if(e.key=="ArrowRight")showArt(ai+1)});
 
 /* ---------- CV route ---------- */
 const route=()=>{const h=location.hash.slice(1);const cv=h=="cv";document.body.classList.toggle("cvmode",cv);if(cv)unlock("cvread");
