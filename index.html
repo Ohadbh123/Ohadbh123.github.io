@@ -376,7 +376,7 @@ footer{background:#1a1220;color:#c9b3bb;text-align:center;padding:18px 16px 28px
 @media(max-width:600px){.cvskills{grid-template-columns:minmax(0,1fr)}}
 </style>
 <article id="cvpage" class="band" aria-label="Curriculum vitae">
-  <div class="cvbar"><a class="btn" href="#top">Back to the portfolio</a><button class="btn pink" id="cvCopy">Copy CV text</button></div>
+  <div class="cvbar"><a class="btn" href="#top">Back to the portfolio</a><a class="btn pink" id="cvDl" href="cv/Ohad_Ben_Hamo_CV.pdf" download="Ohad_Ben_Hamo_CV.pdf">Download CV (PDF)</a></div>
   <div class="sheet" id="cvSheet">
     <h1>Ohad Ben Hamo</h1>
     <p class="sub">Creative Technologist | Games · Unity · AI</p>
@@ -563,7 +563,6 @@ document.addEventListener("keydown",e=>{if(!lb.open)return;if(e.key=="ArrowLeft"
 const route=()=>{const h=location.hash.slice(1);const cv=h=="cv";document.body.classList.toggle("cvmode",cv);if(cv)unlock("cvread");
   if(cv)window.scrollTo(0,0);else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}};
 window.addEventListener("hashchange",route);route();
-$("#cvCopy").onclick=async e=>{try{await navigator.clipboard.writeText($("#cvSheet").innerText);e.target.textContent="Copied"}catch(err){e.target.textContent="Select the text to copy"}};
 
 /* ---------- press any button ---------- */
 const con=$("#contact");let seen=false;
