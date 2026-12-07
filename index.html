@@ -73,7 +73,7 @@ button{font:inherit;cursor:pointer}
 </style>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#top">Ohad Ben Hamo</a>
-  <div class="links"><a href="#skills">Skills</a><a href="#now">Now playing</a><a href="#ai">AI</a><a href="#path">Quest log</a><a href="#games">Main quest</a><a href="#art">Art</a><a href="#contact">Contact</a><a href="#cv">CV</a></div>
+  <div class="links"><a href="#skills">Skills</a><a href="#now">Now playing</a><a href="#path">Quest log</a><a href="#games">Main quest</a><a href="#art">Art</a><a href="#ai">AI</a><a href="#contact">Contact</a><a href="#cv">CV</a></div>
   <button class="trophy" id="trophyBtn" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v3h3v3a5 5 0 0 1-5 5h-.4A5 5 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A5 5 0 0 1 8.4 14H8a5 5 0 0 1-5-5V6h3zm0 5H5v1a3 3 0 0 0 1.4 2.5A7 7 0 0 1 6 9zm12 0v1a7 7 0 0 1-.4 2.5A3 3 0 0 0 19 9V8z"/></svg><span id="achCount">0/9</span></button>
 </div></nav>
 <div class="drawer" id="drawer" role="dialog" aria-label="Achievements"><h3>Achievements</h3><div id="achList"></div><div class="achrow"><button class="achreset" id="sndBtn">Sound: on</button><button class="achreset" id="achReset">Reset achievements</button></div></div>
@@ -175,32 +175,6 @@ button{font:inherit;cursor:pointer}
     <h2>Game Designer at LumiSoul</h2>
     <p><b>June 2026 to now.</b> LumiSoul is a mobile game company. I'm designing an idle farming game and building most of it myself: the core loop, the economy, progression, UI flows and game feel. It isn't released yet.</p>
   </div>
-</div></section>
-
-<style>
-.aisec{background:#1a1220;color:#fff}
-.aisec .kicker{color:var(--vio)}
-.aisec .lead{max-width:44em;margin:10px 0 0;color:#e4dcf3}
-.pups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;list-style:none;padding:0}
-.pup{border:3px solid var(--vio);border-radius:16px;padding:16px 16px 18px;background:#241a30;box-shadow:5px 5px 0 var(--vio)}
-.pup .ic{width:46px;height:46px;border-radius:12px;background:var(--vio);color:#1a1220;display:grid;place-items:center;border:2px solid #fff;margin-bottom:12px}
-.pup .ic svg{width:24px;height:24px}
-.pup h3{font-size:20px;margin-bottom:6px}
-.pup p{margin:0;font-size:15px;color:#e4dcf3}
-.pup .lv{display:inline-block;margin-top:10px;font:700 12px/1.5 Rubik;color:#1a1220;background:var(--vio);border-radius:99px;padding:1px 10px}
-@media(max-width:980px){.pups{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.pups{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band aisec" id="ai"><div class="wrap">
-  <p class="kicker">How I work: AI in the loop</p>
-  <h2>Power-ups equipped</h2>
-  <p class="lead">I work with AI coding agents every day. They don't replace craft or taste. They cut the time between "what if" and "try it", so I can test more ideas and keep the best one.</p>
-  <ul class="pups">
-    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Prototype at speed</h3><p>AI agents write and refactor Unity and C# gameplay code with me, so I can try several takes on a mechanic in the time one used to take.</p><span class="lv">Daily</span></li>
-    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18v12H3zm2 2v8h14V6zm3 12h8v2H8z"/></svg></div><h3>This site is the proof</h3><p>I built this portfolio, games, sounds and achievements with Claude Code. I directed the design and game feel, and the agent wrote and tested the code.</p><span class="lv">Shipped</span></li>
-    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 4 4 0 0 1 0-8 4 4 0 0 0 0-8zm-5 9a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm3-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></div><h3>Tech art, faster</h3><p>Shaders, VFX and editor tools: I use AI to debug, explain and extend them, then judge the result on screen with an artist's eye.</p><span class="lv">Tech art</span></li>
-    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm11 0h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></div><h3>Workflows, not one-offs</h3><p>When a task repeats, I turn it into a workflow: clear specs, prompts and scripts an agent can run again, from feature specs to content pipelines.</p><span class="lv">Pipelines</span></li>
-  </ul>
 </div></section>
 
 <style>
@@ -320,6 +294,32 @@ button{font:inherit;cursor:pointer}
 </div></section>
 <dialog class="lb" id="lb" aria-labelledby="lbT"><div class="stage"><img id="lbImg" alt=""><button class="lbn prev" id="lbP" aria-label="Previous piece">‹</button><button class="lbn next" id="lbN" aria-label="Next piece">›</button><button class="lbx" id="lbX" aria-label="Close">×</button></div>
   <div class="info"><div><h3 id="lbT"></h3><p id="lbD"></p></div><div class="views" id="lbV"></div></div></dialog>
+
+<style>
+.aisec{background:var(--bg);color:var(--ink)}
+
+.aisec .lead{max-width:44em;margin:10px 0 0}
+.pups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;list-style:none;padding:0}
+.pup{border:3px solid #1a1220;border-radius:16px;padding:16px 16px 18px;background:#1a1220;color:#fff;box-shadow:6px 6px 0 var(--vio)}
+.pup .ic{width:46px;height:46px;border-radius:12px;background:var(--vio);color:#1a1220;display:grid;place-items:center;border:2px solid #fff;margin-bottom:12px}
+.pup .ic svg{width:24px;height:24px}
+.pup h3{font-size:20px;margin-bottom:6px}
+.pup p{margin:0;font-size:15px;color:#e4dcf3}
+.pup .lv{display:inline-block;margin-top:10px;font:700 12px/1.5 Rubik;color:#1a1220;background:var(--vio);border-radius:99px;padding:1px 10px}
+@media(max-width:980px){.pups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pups{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band aisec" id="ai"><div class="wrap">
+  <p class="kicker">How I work: AI in the loop</p>
+  <h2>Power-ups equipped</h2>
+  <p class="lead">I work with AI coding agents every day. They don't replace craft or taste. They cut the time between "what if" and "try it", so I can test more ideas and keep the best one.</p>
+  <ul class="pups">
+    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Prototype at speed</h3><p>AI agents write and refactor Unity and C# gameplay code with me, so I can try several takes on a mechanic in the time one used to take.</p><span class="lv">Daily</span></li>
+    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18v12H3zm2 2v8h14V6zm3 12h8v2H8z"/></svg></div><h3>This site is the proof</h3><p>I built this portfolio, games, sounds and achievements with Claude Code. I directed the design and game feel, and the agent wrote and tested the code.</p><span class="lv">Shipped</span></li>
+    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 4 4 0 0 1 0-8 4 4 0 0 0 0-8zm-5 9a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm3-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></div><h3>Tech art, faster</h3><p>Shaders, VFX and editor tools: I use AI to debug, explain and extend them, then judge the result on screen with an artist's eye.</p><span class="lv">Tech art</span></li>
+    <li class="pup"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm11 0h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></div><h3>Workflows, not one-offs</h3><p>When a task repeats, I turn it into a workflow: clear specs, prompts and scripts an agent can run again, from feature specs to content pipelines.</p><span class="lv">Pipelines</span></li>
+  </ul>
+</div></section>
 
 <style>
 .contact{background:#1a1220;color:#fff;text-align:center}
