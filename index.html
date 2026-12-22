@@ -73,7 +73,7 @@ button{font:inherit;cursor:pointer}
 </style>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#top">Ohad Ben Hamo</a>
-  <div class="links"><a href="#skills">Skills</a><a href="#now">Now playing</a><a href="#path">Quest log</a><a href="#games">Main quest</a><a href="#art">Art</a><a href="#ai">AI</a><a href="#contact">Contact</a><a href="#cv">CV</a></div>
+  <div class="links"><a href="#path">Quest log</a><a href="#skills">Skills</a><a href="#now">Now playing</a><a href="#games">Main quest</a><a href="#art">Art</a><a href="#ai">AI</a><a href="#contact">Contact</a><a href="#cv">CV</a></div>
   <button class="trophy" id="trophyBtn" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v3h3v3a5 5 0 0 1-5 5h-.4A5 5 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A5 5 0 0 1 8.4 14H8a5 5 0 0 1-5-5V6h3zm0 5H5v1a3 3 0 0 0 1.4 2.5A7 7 0 0 1 6 9zm12 0v1a7 7 0 0 1-.4 2.5A3 3 0 0 0 19 9V8z"/></svg><span id="achCount">0/9</span></button>
 </div></nav>
 <div class="drawer" id="drawer" role="dialog" aria-label="Achievements"><h3>Achievements</h3><div id="achList"></div><div class="achrow"><button class="achreset" id="sndBtn">Sound: on</button><button class="achreset" id="achReset">Reset achievements</button></div></div>
@@ -121,6 +121,30 @@ button{font:inherit;cursor:pointer}
   </div>
   <div class="shelf" id="shelf"></div>
 </div></header>
+
+<style>
+.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px;list-style:none;padding:0}
+.track::before{content:"";position:absolute;left:4%;right:4%;top:37px;height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 18px,transparent 18px 28px);border-radius:5px}
+.sp{position:relative}
+.sp .tile{position:relative;width:84px;height:84px;border:3px solid var(--ink);border-radius:16px;background:#1d1d1d;color:#fff;display:grid;place-items:center;text-align:center;font:400 15px/1.1 "Dela Gothic One";box-shadow:4px 4px 0 var(--ink);margin-bottom:14px;padding:10px;overflow:hidden}
+.sp .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp:last-child .tile{border-color:var(--pink);box-shadow:4px 4px 0 var(--pink)}
+.sp .yr{font:400 18px/1 "Dela Gothic One";color:var(--pink);margin-bottom:4px}
+.sp h3{font-size:19px;margin-bottom:2px}
+.sp .co{font-weight:700;color:var(--pink)}
+.sp .dt{font-size:13px;color:var(--soft);white-space:nowrap}
+.sp p{font-size:15px;margin:6px 0 0}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:44px}
+.win{display:flex;gap:14px;align-items:center;border:3px solid var(--ink);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.win .ic{flex:none;width:44px;height:44px;border-radius:10px;background:var(--gold);color:#1a1220;display:grid;place-items:center;font:400 20px "Dela Gothic One";border:2px solid var(--ink)}
+.win p{margin:0;font-size:15px}
+@media(max-width:900px){.track{grid-template-columns:minmax(0,1fr);gap:18px}.track::before{left:37px;right:auto;top:10px;bottom:10px;width:10px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 18px,transparent 18px 28px)}.sp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px}.sp .tile{grid-row:span 5;margin:0}}
+@media(max-width:600px){.wins{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="path"><div class="wrap">
+  <h2>Quest log</h2>
+  <ol class="track" id="track"></ol>
+</div></section>
 
 <style>
 .skills{background:var(--vio);color:#1a1220}
@@ -175,30 +199,6 @@ button{font:inherit;cursor:pointer}
     <h2>Game Designer at LumiSoul</h2>
     <p><b>June 2026 to now.</b> LumiSoul is a mobile game company. I'm designing an idle farming game and building most of it myself: the core loop, the economy, progression, UI flows and game feel. It isn't released yet.</p>
   </div>
-</div></section>
-
-<style>
-.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px;list-style:none;padding:0}
-.track::before{content:"";position:absolute;left:4%;right:4%;top:37px;height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 18px,transparent 18px 28px);border-radius:5px}
-.sp{position:relative}
-.sp .tile{position:relative;width:84px;height:84px;border:3px solid var(--ink);border-radius:16px;background:#1d1d1d;color:#fff;display:grid;place-items:center;text-align:center;font:400 15px/1.1 "Dela Gothic One";box-shadow:4px 4px 0 var(--ink);margin-bottom:14px;padding:10px;overflow:hidden}
-.sp .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sp:last-child .tile{border-color:var(--pink);box-shadow:4px 4px 0 var(--pink)}
-.sp .yr{font:400 18px/1 "Dela Gothic One";color:var(--pink);margin-bottom:4px}
-.sp h3{font-size:19px;margin-bottom:2px}
-.sp .co{font-weight:700;color:var(--pink)}
-.sp .dt{font-size:13px;color:var(--soft);white-space:nowrap}
-.sp p{font-size:15px;margin:6px 0 0}
-.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:44px}
-.win{display:flex;gap:14px;align-items:center;border:3px solid var(--ink);border-radius:14px;padding:14px 16px;background:var(--panel)}
-.win .ic{flex:none;width:44px;height:44px;border-radius:10px;background:var(--gold);color:#1a1220;display:grid;place-items:center;font:400 20px "Dela Gothic One";border:2px solid var(--ink)}
-.win p{margin:0;font-size:15px}
-@media(max-width:900px){.track{grid-template-columns:minmax(0,1fr);gap:18px}.track::before{left:37px;right:auto;top:10px;bottom:10px;width:10px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 18px,transparent 18px 28px)}.sp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px}.sp .tile{grid-row:span 5;margin:0}}
-@media(max-width:600px){.wins{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="path"><div class="wrap">
-  <h2>Quest log</h2>
-  <ol class="track" id="track"></ol>
 </div></section>
 
 <style>
