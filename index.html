@@ -517,12 +517,12 @@ $("#shelfSteam").addEventListener("click",()=>unlock("steam"));
 for(const a of document.querySelectorAll("[data-itch]"))a.addEventListener("click",()=>unlock("itch"));
 /* ---------- career track ---------- */
 const PATH=[ ["2018","XR / Unity Developer","Visual3D","Feb 2018 – Jan 2019","VR and AR apps for enterprise clients, tuned for many headsets."],
- ["2019","Senior Technical Artist","Sciplay","Feb 2019 – Aug 2021","Pipelines between art, design and code. Editor tools, VFX and game feel."],
- ["2021","Unity Developer","Sciplay","Sep 2021 – Aug 2024","Core gameplay features from concept to launch, plus GDDs and specs."],
- ["2024","Team Lead","Sciplay","Aug 2024 – Jun 2026","Led feature design and the tech behind it for live games, driven by player data."],
+ ["2019","Senior Technical Artist","Sciplay","Feb 2019 – Aug 2021","Art and code pipelines, editor tools, VFX and game feel for Hot Shot Casino.","Hot Shot Casino"],
+ ["2021","Unity Developer","Sciplay","Sep 2021 – Aug 2024","Core gameplay features for Quick Hit Slots, from concept to launch, plus GDDs and specs.","Quick Hit Slots"],
+ ["2024","Team Lead","Sciplay","Aug 2024 – Jun 2026","Led feature design and the tech behind it for Quick Hit Slots, driven by player data.","Quick Hit Slots"],
  ["2026","Game Designer","LumiSoul","Jun 2026 – now","Designing and building an idle farming game, mostly solo."]];
-const LOGO={Visual3D:"visual3d",Sciplay:"sciplay",LumiSoul:"lumisoul"};
-$("#track").innerHTML=PATH.map(([y,r,c,d,p])=>`<li class="sp"><div class="tile">${c}<img src="img/logo-${LOGO[c]}.jpg" alt="${c} logo"></div><div class="yr">${y}</div><h3>${r}</h3><div><span class="co">${c}</span> <span class="dt">${d}</span></div><p>${p}</p></li>`).join("");
+const LOGO={Visual3D:"visual3d",Sciplay:"sciplay",LumiSoul:"lumisoul","Hot Shot Casino":"hot-shot","Quick Hit Slots":"quick-hit"};
+$("#track").innerHTML=PATH.map(([y,r,c,d,p,g])=>`<li class="sp"><div class="tile">${g||c}<img src="img/logo-${LOGO[g||c]}.jpg" alt="${g||c} logo"></div><div class="yr">${y}</div><h3>${r}</h3><div><span class="co">${c}</span> <span class="dt">${d}</span></div><p>${g?p.replace(g,`<b>${g}</b>`):p}</p></li>`).join("");
 
 /* ---------- skills deck ---------- */
 const SK=[["Game design",["Gameplay and systems design","Core mechanics and level design","Game balance","Monetization and live ops"]],
