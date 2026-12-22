@@ -128,7 +128,7 @@ button{font:inherit;cursor:pointer}
 .sp{position:relative}
 .sp .tile{position:relative;width:84px;height:84px;border:3px solid var(--ink);border-radius:16px;background:#1d1d1d;color:#fff;display:grid;place-items:center;text-align:center;font:400 15px/1.1 "Dela Gothic One";box-shadow:4px 4px 0 var(--ink);margin-bottom:14px;padding:10px;overflow:hidden}
 .sp .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sp:last-child .tile{border-color:var(--pink);box-shadow:4px 4px 0 var(--pink)}
+.sp:first-child .tile{border-color:var(--pink);box-shadow:4px 4px 0 var(--pink)}
 .sp .yr{font:400 18px/1 "Dela Gothic One";color:var(--pink);margin-bottom:4px}
 .sp h3{font-size:19px;margin-bottom:2px}
 .sp .co{font-weight:700;color:var(--pink)}
@@ -523,7 +523,7 @@ const PATH=[ ["2018","XR / Unity Developer","Visual3D","Feb 2018 – Jan 2019","
  ["2024","Team Lead","Sciplay","Aug 2024 – Jun 2026","Led feature design and the tech behind it for Quick Hit Slots, driven by player data.","Quick Hit Slots"],
  ["2026","Game Designer","LumiSoul","Jun 2026 – now","Designing and building an idle farming game: core loop, economy, progression and balancing, from feature specs to in-engine prototypes."]];
 const LOGO={Visual3D:"visual3d",Sciplay:"sciplay",LumiSoul:"lumisoul","Hot Shot Casino":"hot-shot","Quick Hit Slots":"quick-hit"};
-$("#track").innerHTML=PATH.map(([y,r,c,d,p,g,t=g||c])=>`<li class="sp"><div class="tile">${t}<img src="img/logo-${LOGO[t]}.jpg" alt="${t} logo"></div><div class="yr">${y}</div><h3>${r}</h3><div><span class="co">${c}</span> <span class="dt">${d}</span></div><p>${g?p.replace(g,`<b>${g}</b>`):p}</p></li>`).join("");
+$("#track").innerHTML=PATH.reverse().map(([y,r,c,d,p,g,t=g||c])=>`<li class="sp"><div class="tile">${t}<img src="img/logo-${LOGO[t]}.jpg" alt="${t} logo"></div><div class="yr">${y}</div><h3>${r}</h3><div><span class="co">${c}</span> <span class="dt">${d}</span></div><p>${g?p.replace(g,`<b>${g}</b>`):p}</p></li>`).join("");
 
 /* ---------- skills deck ---------- */
 const SK=[["Game design",["Gameplay and systems design","Core mechanics and level design","Game balance","Monetization and live ops"]],
